@@ -123,7 +123,8 @@ class MachineOfMachines extends Machine implements IStateMachine
         }
     }
 
-    public function jsonSerialize(): object
+    #[\ReturnTypeWillChange]
+    public function jsonSerialize()
     {
         $smo = parent::jsonSerialize();
         $smo->machines = $this->machines;

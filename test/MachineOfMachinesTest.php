@@ -79,6 +79,21 @@ class MachineOfMachinesTest extends TestCase
         $this->assertTrue($machine3->isCurrentlyAtAnEndState());
     }
 
+    public function testSerializationWithUntypedOverride()
+    {
+        $machine = new class (['initial']) extends MachineOfMachines {
+            public function jsonSerialize()
+            {
+                return parent::jsonSerialize();
+            }
+        };
+
+        $this->assertSame(
+            '{"currentStates":["initial"],"halted":false,"machines":[]}',
+            json_encode($machine)
+        );
+    }
+
     private function getSqlMachine()
     {
         $machine = new MachineOfMachines(['select_start']);
