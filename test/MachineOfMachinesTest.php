@@ -1,13 +1,14 @@
 <?php
 declare(strict_types=1);
 
+namespace Maquina\Tests;
+
 use Maquina\StateMachine\MachineOfMachines;
 use Maquina\Builder as mb;
 use Maquina\Feeder;
+use PHPUnit\Framework\TestCase;
 
-// @codingStandardsIgnoreStart
-class MachineOfMachinesTest extends \PHPUnit\Framework\TestCase
-// @codingStandardsIgnoreEnd
+class MachineOfMachinesTest extends TestCase
 {
 
     private function getSelectMeMachine()

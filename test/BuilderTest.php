@@ -1,11 +1,12 @@
 <?php
 
+namespace Maquina\Tests;
+
 use Maquina\Builder as mb;
 use Maquina\Feeder as mf;
+use PHPUnit\Framework\TestCase;
 
-// @codingStandardsIgnoreStart
-class BuilderTest extends \PHPUnit\Framework\TestCase
-// @codingStandardsIgnoreEnd
+class BuilderTest extends TestCase
 {
     public function testStringMachineBadInput()
     {

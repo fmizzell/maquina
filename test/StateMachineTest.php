@@ -1,10 +1,11 @@
 <?php
 
-use Maquina\StateMachine\Machine;
+namespace Maquina\Tests;
 
-// @codingStandardsIgnoreStart
-class StateMachineTest extends \PHPUnit\Framework\TestCase
-// @codingStandardsIgnoreEnd
+use Maquina\StateMachine\Machine;
+use PHPUnit\Framework\TestCase;
+
+class StateMachineTest extends TestCase
 {
 
   /**
@@ -69,25 +70,3 @@ class StateMachineTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals("Locked", $sm2->getCurrentStates()[0]);
     }
 }
-
-// @codingStandardsIgnoreStart
-class Counter
-{
-    private $counter = 0;
-
-    public function increment()
-    {
-        $this->counter += 1;
-    }
-
-    private function decrease()
-    {
-        $this->counter -= 1;
-    }
-
-    public function getCounter()
-    {
-        return $this->counter;
-    }
-}
-// @codingStandardsIgnoreEnd

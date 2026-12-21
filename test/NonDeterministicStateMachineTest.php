@@ -1,10 +1,11 @@
 <?php
 
-use Maquina\StateMachine\Machine;
+namespace Maquina\Tests;
 
-// @codingStandardsIgnoreStart
-class NonDeterministicStateMachineTest extends \PHPUnit\Framework\TestCase
-// @codingStandardsIgnoreEnd
+use Maquina\StateMachine\Machine;
+use PHPUnit\Framework\TestCase;
+
+class NonDeterministicStateMachineTest extends TestCase
 {
 
   /**

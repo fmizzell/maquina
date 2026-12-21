@@ -126,8 +126,7 @@ class Machine implements IStateMachine, \JsonSerializable
         return $next_states;
     }
 
-    #[\ReturnTypeWillChange]
-    public function jsonSerialize()
+    public function jsonSerialize(): object
     {
         return (object) ['currentStates' => $this->currentStates, 'halted' => $this->halted];
     }
@@ -142,7 +141,6 @@ class Machine implements IStateMachine, \JsonSerializable
 
         foreach ($data as $property_name => $value) {
             $property = $class->getProperty($property_name);
-            $property->setAccessible(true);
             $property->setValue($machine, $value);
         }
 
