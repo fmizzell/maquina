@@ -1,1 +1,0 @@
-{"version":1,"defects":[],"times":{"Maquina\\Tests\\StateMachineTest::testInvalidInputException":0,"Maquina\\Tests\\StateMachineTest::testTurnstile":0,"Maquina\\Tests\\StateMachineTest::testSerialization":0,"Maquina\\Tests\\StateMachineTest::testSerializationWithUntypedSubclassOverride":0}}
