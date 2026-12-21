@@ -69,4 +69,16 @@ class StateMachineTest extends TestCase
         $sm2->processInput("Push");
         $this->assertEquals("Locked", $sm2->getCurrentStates()[0]);
     }
+
+    public function testSerializationWithUntypedSubclassOverride()
+    {
+        $machine = new class (["Locked"]) extends Machine {
+            public function jsonSerialize()
+            {
+                return parent::jsonSerialize();
+            }
+        };
+
+        $this->assertSame('{"currentStates":["Locked"],"halted":false}', json_encode($machine));
+    }
 }

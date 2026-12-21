@@ -126,7 +126,8 @@ class Machine implements IStateMachine, \JsonSerializable
         return $next_states;
     }
 
-    public function jsonSerialize(): object
+    #[\ReturnTypeWillChange]
+    public function jsonSerialize()
     {
         return (object) ['currentStates' => $this->currentStates, 'halted' => $this->halted];
     }
