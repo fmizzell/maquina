@@ -1,10 +1,11 @@
 <?php
 
-use Maquina\StateMachine\Machine;
+namespace Maquina\Tests;
 
-// @codingStandardsIgnoreStart
-class StateMachineTest extends \PHPUnit\Framework\TestCase
-// @codingStandardsIgnoreEnd
+use Maquina\StateMachine\Machine;
+use PHPUnit\Framework\TestCase;
+
+class StateMachineTest extends TestCase
 {
 
   /**
@@ -68,26 +69,16 @@ class StateMachineTest extends \PHPUnit\Framework\TestCase
         $sm2->processInput("Push");
         $this->assertEquals("Locked", $sm2->getCurrentStates()[0]);
     }
-}
 
-// @codingStandardsIgnoreStart
-class Counter
-{
-    private $counter = 0;
-
-    public function increment()
+    public function testSerializationWithUntypedSubclassOverride()
     {
-        $this->counter += 1;
-    }
+        $machine = new class (["Locked"]) extends Machine {
+            public function jsonSerialize()
+            {
+                return parent::jsonSerialize();
+            }
+        };
 
-    private function decrease()
-    {
-        $this->counter -= 1;
-    }
-
-    public function getCounter()
-    {
-        return $this->counter;
+        $this->assertSame('{"currentStates":["Locked"],"halted":false}', json_encode($machine));
     }
 }
-// @codingStandardsIgnoreEnd

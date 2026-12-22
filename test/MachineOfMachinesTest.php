@@ -1,13 +1,14 @@
 <?php
 declare(strict_types=1);
 
+namespace Maquina\Tests;
+
 use Maquina\StateMachine\MachineOfMachines;
 use Maquina\Builder as mb;
 use Maquina\Feeder;
+use PHPUnit\Framework\TestCase;
 
-// @codingStandardsIgnoreStart
-class MachineOfMachinesTest extends \PHPUnit\Framework\TestCase
-// @codingStandardsIgnoreEnd
+class MachineOfMachinesTest extends TestCase
 {
 
     private function getSelectMeMachine()
@@ -76,6 +77,21 @@ class MachineOfMachinesTest extends \PHPUnit\Framework\TestCase
         $machine3 = MachineOfMachines::hydrate($json, $this->getSqlMachine());
         // Halting state is being recovered correctly.
         $this->assertTrue($machine3->isCurrentlyAtAnEndState());
+    }
+
+    public function testSerializationWithUntypedOverride()
+    {
+        $machine = new class (['initial']) extends MachineOfMachines {
+            public function jsonSerialize()
+            {
+                return parent::jsonSerialize();
+            }
+        };
+
+        $this->assertSame(
+            '{"currentStates":["initial"],"halted":false,"machines":[]}',
+            json_encode($machine)
+        );
     }
 
     private function getSqlMachine()

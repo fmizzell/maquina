@@ -142,7 +142,6 @@ class Machine implements IStateMachine, \JsonSerializable
 
         foreach ($data as $property_name => $value) {
             $property = $class->getProperty($property_name);
-            $property->setAccessible(true);
             $property->setValue($machine, $value);
         }
 
